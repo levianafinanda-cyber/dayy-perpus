@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Pengembalian extends Model
+{
+    use HasFactory, SoftDeletes;
+
+    protected $table = 'pengembalians';
+    protected $primaryKey = 'id'; // Perbaiki huruf K besar
+    protected $fillable = ['id', 'pinjam_id', 'tgl_kembali', 'denda'];
+
+    public function pinjam(): BelongsTo
+
+    {
+        return $this->belongsTo(Pinjam::class); // Gunakan huruf P besar
+    }
+}
